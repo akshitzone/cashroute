@@ -1,0 +1,33 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/auth/signup"
+  to = "/.netlify/functions/auth-signup"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/login"
+  to = "/.netlify/functions/auth-login"
+  status = 200
+
+[[redirects]]
+  from = "/api/wallet/me"
+  to = "/.netlify/functions/wallet-me"
+  status = 200
+
+[[redirects]]
+  from = "/api/wallet/resolve"
+  to = "/.netlify/functions/wallet-resolve"
+  status = 200
+
+[[redirects]]
+  from = "/api/wallet/transactions"
+  to = "/.netlify/functions/wallet-transactions"
+  status = 200
+
+[[redirects]]
+  from = "/api/wallet/transfer"
+  to = "/.netlify/functions/wallet-transfer"
+  status = 200

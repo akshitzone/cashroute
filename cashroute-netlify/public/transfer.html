@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transfer funds — CashRoute</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar wrap">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h9m0 0-3.5-3.5M13 12l-3.5 3.5M17 6v12" stroke="#04160b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    CashRoute <small>/ internal build</small>
+  </a>
+  <button class="btn-ghost" id="logoutBtn">Log out</button>
+</div>
+
+<main class="wrap" style="padding-bottom:60px;">
+  <a href="index.html" class="back-link">← Back to account</a>
+
+  <div class="mini-balance">
+    <div>
+      <div class="label">Available balance</div>
+      <div class="value">₹ <span id="balanceValue">0.00</span></div>
+    </div>
+    <div style="text-align:right;">
+      <div class="label">Your address</div>
+      <div style="font-family:var(--font-mono); font-size:13px; color:var(--green);" id="myAddress">—</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <p class="section-title">Send funds</p>
+      <div id="transferMsg" class="form-msg"></div>
+      <form id="transferForm">
+        <div class="field">
+          <label>Recipient wallet address</label>
+          <input type="text" name="to_address" id="toAddress" placeholder="CR..." autocomplete="off" required>
+          <div class="resolve-status" id="resolveStatus"></div>
+        </div>
+        <div class="field">
+          <label>Amount (INR)</label>
+          <input type="number" name="amount" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+        <div class="field">
+          <label>Your passkey</label>
+          <input type="password" name="pin" inputmode="numeric" placeholder="••••" required>
+        </div>
+        <button type="submit" class="btn-primary" id="sendBtn">Send funds</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <p class="section-title">Transaction history</p>
+      <ul class="tx-list" id="txList">
+        <li class="empty-state">Loading…</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">CashRoute — internal build</footer>
+
+<script src="js/api.js"></script>
+<script src="js/transfer.js"></script>
+</body>
+</html>
